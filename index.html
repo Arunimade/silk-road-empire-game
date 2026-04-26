@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silk Road Empires 🐪</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sand: #f5e6c8;
+  --sand2: #ede0b0;
+  --sand3: #d4b87a;
+  --gold: #c9922a;
+  --gold2: #e8b84b;
+  --gold3: #f7d98b;
+  --rust: #8b3a2a;
+  --rust2: #b85c3a;
+  --ruby: #9b2335;
+  --lapis: #1a3a6e;
+  --lapis2: #2a5298;
+  --jade: #1a6b4a;
+  --jade2: #28a06e;
+  --night: #1a1208;
+  --night2: #2d1f08;
+  --night3: #3d2a0e;
+  --parchment: #fdf6e3;
+  --ink: #2a1a08;
+  --smoke: rgba(0,0,0,0.45);
+  --glow: rgba(201,146,42,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Crimson Text', serif;
+  background: var(--night);
+  color: var(--sand);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ══════════════════════════════════════════
+   SCREENS
+══════════════════════════════════════════ */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ══════════════════════════════════════════
+   TITLE SCREEN
+══════════════════════════════════════════ */
+#titleScreen {
+  background: radial-gradient(ellipse at 50% 30%, #3d2a0e 0%, #1a1208 60%, #0d0a04 100%);
+  align-items: center; justify-content: center; text-align: center;
+  position: relative; overflow: hidden;
+}
+
+.stars-bg {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.star-dot {
+  position: absolute; border-radius: 50%; background: #fff;
+  animation: twinkle ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+.desert-horizon {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 220px;
+  background: linear-gradient(180deg, transparent 0%, #2d1a08 40%, #1a0f04 100%);
+}
+.dune {
+  position: absolute; bottom: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #3d2a12, #1a1008);
+}
+
+.title-content { position: relative; z-index: 10; }
+
+.game-logo {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 900;
+  color: var(--gold2);
+  text-shadow: 0 0 60px rgba(232,184,75,0.5), 0 4px 30px rgba(0,0,0,0.8);
+  letter-spacing: 4px;
+  line-height: 1.1;
+  animation: logoGlow 3s ease-in-out infinite;
+}
+@keyframes logoGlow {
+  0%,100% { text-shadow: 0 0 40px rgba(232,184,75,0.4), 0 4px 30px rgba(0,0,0,0.8); }
+  50% { text-shadow: 0 0 80px rgba(232,184,75,0.8), 0 0 120px rgba(232,184,75,0.3), 0 4px 30px rgba(0,0,0,0.8); }
+}
+
+.logo-sub {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.75rem, 2vw, 1rem);
+  letter-spacing: 8px;
+  color: var(--sand3);
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  opacity: 0.8;
+}
+
+.camel-parade {
+  font-size: 2.5rem;
+  margin: 2rem 0;
+  animation: camelWalk 4s linear infinite;
+  display: inline-block;
+}
+@keyframes camelWalk {
+  0%,100% { transform: translateY(0); }
+  25% { transform: translateY(-6px); }
+  75% { transform: translateY(-3px); }
+}
+
+.title-desc {
+  font-size: 1.1rem; color: var(--sand3); max-width: 520px; margin: 0 auto 2rem;
+  font-style: italic; line-height: 1.8;
+}
+
+.btn-primary {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  padding: 14px 48px;
+  background: linear-gradient(135deg, #c9922a, #e8b84b, #c9922a);
+  color: var(--night);
+  border: none; border-radius: 4px; cursor: pointer;
+  box-shadow: 0 0 30px rgba(201,146,42,0.4), 0 4px 15px rgba(0,0,0,0.5);
+  transition: all 0.2s;
+  position: relative; overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+  opacity: 0; transition: opacity 0.2s;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(201,146,42,0.6), 0 8px 25px rgba(0,0,0,0.6); }
+.btn-primary:hover::after { opacity: 1; }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 2px;
+  padding: 10px 28px; background: transparent;
+  border: 1.5px solid var(--sand3); color: var(--sand3); border-radius: 4px;
+  cursor: pointer; transition: all 0.2s; margin-top: 1rem;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: var(--gold2); color: var(--gold2); }
+
+/* ══════════════════════════════════════════
+   LEVEL SELECT
+══════════════════════════════════════════ */
+#levelScreen {
+  background: linear-gradient(160deg, #1a1208 0%, #2d1f0a 50%, #1a0f04 100%);
+  padding: 2rem 1rem;
+  align-items: center;
+}
+
+.level-header {
+  font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700; color: var(--gold2);
+  text-align: center; margin-bottom: 0.4rem;
+  letter-spacing: 3px;
+}
+.level-sub { text-align: center; color: var(--sand3); font-style: italic; margin-bottom: 2rem; }
+
+.levels-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px; max-width: 900px; width: 100%;
+}
+
+.level-card {
+  background: linear-gradient(135deg, rgba(61,42,14,0.9), rgba(29,18,5,0.95));
+  border: 1px solid rgba(201,146,42,0.3);
+  border-radius: 8px; padding: 1.4rem;
+  cursor: pointer; transition: all 0.25s;
+  position: relative; overflow: hidden;
+}
+.level-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,146,42,0.05), transparent);
+  opacity: 0; transition: opacity 0.25s;
+}
+.level-card:hover { border-color: var(--gold2); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 20px rgba(201,146,42,0.2); }
+.level-card:hover::before { opacity: 1; }
+.level-card.locked { opacity: 0.45; cursor: not-allowed; }
+.level-card.locked:hover { transform: none; box-shadow: none; }
+
+.level-num {
+  font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 3px;
+  color: var(--gold3); text-transform: uppercase; margin-bottom: 0.4rem;
+}
+.level-name {
+  font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700;
+  color: var(--sand); margin-bottom: 0.5rem;
+}
+.level-desc { font-size: 0.9rem; color: var(--sand3); line-height: 1.6; margin-bottom: 1rem; }
+.level-stats { display: flex; gap: 12px; font-size: 0.78rem; }
+.lstat { display: flex; align-items: center; gap: 4px; color: var(--gold3); }
+
+.level-badge {
+  position: absolute; top: 12px; right: 12px;
+  font-size: 1.6rem;
+}
+
+.difficulty-dots { display: flex; gap: 4px; margin-top: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(201,146,42,0.2); }
+.dot.filled { background: var(--gold2); }
+
+/* ══════════════════════════════════════════
+   MAIN GAME SCREEN
+══════════════════════════════════════════ */
+#gameScreen {
+  background: linear-gradient(160deg, #1a1208, #2d1a08);
+  flex-direction: column;
+}
+
+/* TOP BAR */
+.top-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 16px;
+  background: linear-gradient(90deg, rgba(29,18,5,0.98), rgba(45,26,8,0.98));
+  border-bottom: 1px solid rgba(201,146,42,0.3);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.tb-title {
+  font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700;
+  color: var(--gold2); letter-spacing: 2px; white-space: nowrap;
+}
+
+.resources {
+  display: flex; gap: 8px; flex-wrap: wrap; flex: 1;
+}
+
+.res-pill {
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 12px;
+  background: rgba(0,0,0,0.35); border: 1px solid rgba(201,146,42,0.25);
+  border-radius: 50px; font-size: 0.82rem; font-weight: 600;
+  transition: all 0.2s;
+}
+.res-pill.bump { animation: resBump 0.4s ease; }
+@keyframes resBump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+.res-icon { font-size: 1rem; }
+.res-val { color: var(--gold2); font-family: 'Cinzel', serif; min-width: 28px; }
+.res-lbl { color: var(--sand3); font-size: 0.72rem; }
+
+.tb-right { display: flex; gap: 8px; align-items: center; }
+.round-badge {
+  font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 2px;
+  color: var(--sand3); padding: 5px 12px;
+  border: 1px solid rgba(201,146,42,0.3); border-radius: 4px;
+}
+.round-fill { color: var(--gold2); }
+
+.btn-sm {
+  font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 1.5px;
+  padding: 6px 14px; background: var(--rust); color: var(--sand);
+  border: none; border-radius: 4px; cursor: pointer; transition: all 0.2s;
+}
+.btn-sm:hover { background: var(--rust2); }
+
+/* MAIN GAME AREA */
+.game-body {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 0;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  .game-body { grid-template-columns: 1fr; }
+}
+
+/* SIDE PANELS */
+.side-panel {
+  background: rgba(13,10,4,0.85);
+  border-right: 1px solid rgba(201,146,42,0.15);
+  display: flex; flex-direction: column;
+  overflow-y: auto; overflow-x: hidden;
+  padding: 12px;
+  gap: 12px;
+}
+.side-panel.right { border-right: none; border-left: 1px solid rgba(201,146,42,0.15); }
+
+.panel-section {
+  background: rgba(45,26,8,0.6);
+  border: 1px solid rgba(201,146,42,0.2);
+  border-radius: 6px; padding: 12px;
+}
+.section-title {
+  font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 3px;
+  color: var(--gold3); text-transform: uppercase; margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid rgba(201,146,42,0.2);
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* MAP AREA */
+.map-container {
+  position: relative; overflow: hidden; background: #0d0905;
+}
+
+canvas#mapCanvas {
+  display: block; width: 100%; height: 100%;
+}
+
+.map-overlay {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px;
+}
+
+.map-btn {
+  font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 1px;
+  padding: 7px 16px;
+  background: rgba(13,10,4,0.9);
+  border: 1px solid rgba(201,146,42,0.4); color: var(--gold3);
+  border-radius: 4px; cursor: pointer; transition: all 0.2s;
+}
+.map-btn:hover { background: rgba(45,26,8,0.95); border-color: var(--gold2); color: var(--gold2); }
+.map-btn.active { background: rgba(201,146,42,0.2); border-color: var(--gold2); color: var(--gold2); }
+
+/* CITY TOOLTIP */
+.city-tooltip {
+  position: absolute; pointer-events: none;
+  background: linear-gradient(135deg, rgba(29,18,5,0.98), rgba(13,10,4,0.98));
+  border: 1px solid rgba(201,146,42,0.5); border-radius: 6px;
+  padding: 10px 14px; min-width: 180px;
+  z-index: 20; display: none;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+}
+.ct-name { font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--gold2); margin-bottom: 4px; }
+.ct-info { font-size: 0.8rem; color: var(--sand3); line-height: 1.6; }
+.ct-goods { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.ct-tag {
+  font-size: 0.68rem; padding: 2px 7px; border-radius: 20px;
+  background: rgba(201,146,42,0.15); color: var(--gold3); border: 1px solid rgba(201,146,42,0.25);
+}
+
+/* ══════════════════════════════════════════
+   CARAVAN ITEMS
+══════════════════════════════════════════ */
+.caravan-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; margin-bottom: 6px;
+  background: rgba(0,0,0,0.3); border-radius: 5px;
+  border: 1px solid rgba(201,146,42,0.15); font-size: 0.82rem;
+  cursor: pointer; transition: all 0.18s;
+}
+.caravan-item:hover { border-color: rgba(201,146,42,0.4); background: rgba(45,26,8,0.5); }
+.caravan-item.selected { border-color: var(--gold2); background: rgba(201,146,42,0.12); }
+.ci-icon { font-size: 1.3rem; }
+.ci-info { flex: 1; }
+.ci-name { color: var(--sand); font-weight: 600; }
+.ci-sub { color: var(--sand3); font-size: 0.72rem; }
+.ci-badge {
+  font-size: 0.7rem; padding: 2px 7px; border-radius: 20px;
+  font-family: 'Cinzel', serif;
+}
+.badge-moving { background: rgba(40,160,110,0.2); color: var(--jade2); border: 1px solid rgba(40,160,110,0.3); }
+.badge-idle { background: rgba(201,146,42,0.15); color: var(--gold3); border: 1px solid rgba(201,146,42,0.25); }
+.badge-danger { background: rgba(155,35,53,0.2); color: #e05070; border: 1px solid rgba(155,35,53,0.3); }
+
+/* ══════════════════════════════════════════
+   GOODS / MARKET
+══════════════════════════════════════════ */
+.good-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 8px; margin-bottom: 5px;
+  background: rgba(0,0,0,0.25); border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.05); font-size: 0.8rem;
+  transition: all 0.15s;
+}
+.good-row:hover { background: rgba(45,26,8,0.5); border-color: rgba(201,146,42,0.25); }
+.gr-icon { font-size: 1.15rem; }
+.gr-name { flex: 1; color: var(--sand); }
+.gr-qty { color: var(--sand3); min-width: 30px; text-align: right; }
+.gr-val { color: var(--gold2); min-width: 40px; text-align: right; font-family: 'Cinzel', serif; font-size: 0.78rem; }
+
+/* ══════════════════════════════════════════
+   ACTION BUTTONS
+══════════════════════════════════════════ */
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.action-btn {
+  font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 1px;
+  padding: 9px 6px; border: 1px solid; border-radius: 5px;
+  cursor: pointer; transition: all 0.2s; text-align: center; line-height: 1.4;
+}
+.action-btn:hover { transform: translateY(-2px); }
+.action-btn:active { transform: scale(0.97); }
+.abn { background: rgba(26,58,110,0.3); border-color: rgba(42,82,152,0.5); color: #7fb8ff; }
+.abn:hover { background: rgba(26,58,110,0.5); border-color: var(--lapis2); }
+.abg { background: rgba(26,107,74,0.3); border-color: rgba(40,160,110,0.4); color: var(--jade2); }
+.abg:hover { background: rgba(26,107,74,0.5); }
+.abr { background: rgba(139,58,42,0.3); border-color: rgba(184,92,58,0.4); color: #e09060; }
+.abr:hover { background: rgba(139,58,42,0.5); }
+.aby { background: rgba(180,130,20,0.2); border-color: rgba(201,146,42,0.4); color: var(--gold2); }
+.aby:hover { background: rgba(180,130,20,0.35); }
+
+.action-full {
+  grid-column: 1/-1;
+  font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 2px;
+  padding: 10px; border-radius: 5px; cursor: pointer; transition: all 0.2s;
+  background: linear-gradient(90deg, rgba(155,35,53,0.3), rgba(139,58,42,0.3));
+  border: 1px solid rgba(155,35,53,0.5); color: #e06070; text-align: center;
+}
+.action-full:hover { background: linear-gradient(90deg, rgba(155,35,53,0.5), rgba(139,58,42,0.5)); }
+
+/* ══════════════════════════════════════════
+   EVENTS / LOG
+══════════════════════════════════════════ */
+.event-log {
+  flex: 1; overflow-y: auto;
+  padding: 8px 0;
+}
+.log-entry {
+  display: flex; gap: 8px; padding: 6px 8px; margin-bottom: 4px;
+  border-radius: 4px; font-size: 0.8rem; line-height: 1.5;
+  animation: logSlide 0.3s ease;
+}
+@keyframes logSlide { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+.log-entry.good { background: rgba(26,107,74,0.15); border-left: 2px solid var(--jade2); }
+.log-entry.bad { background: rgba(155,35,53,0.15); border-left: 2px solid #e05060; }
+.log-entry.info { background: rgba(26,58,110,0.15); border-left: 2px solid var(--lapis2); }
+.log-entry.neutral { background: rgba(201,146,42,0.08); border-left: 2px solid rgba(201,146,42,0.3); }
+.log-icon { font-size: 1rem; flex-shrink: 0; }
+.log-text { color: var(--sand3); flex: 1; }
+.log-text b { color: var(--sand); }
+
+/* ══════════════════════════════════════════
+   ALLIANCES
+══════════════════════════════════════════ */
+.alliance-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px; margin-bottom: 6px;
+  background: rgba(0,0,0,0.3); border-radius: 5px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.ai-flag { font-size: 1.4rem; }
+.ai-info { flex: 1; }
+.ai-name { font-size: 0.83rem; color: var(--sand); font-weight: 600; }
+.ai-rel { font-size: 0.72rem; color: var(--sand3); }
+.ai-bar { height: 4px; border-radius: 2px; margin-top: 4px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.ai-fill { height: 100%; border-radius: 2px; transition: width 0.5s; }
+
+/* ══════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════ */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(10,6,2,0.8); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.modal-bg.open { opacity: 1; pointer-events: all; }
+
+.modal-box {
+  background: linear-gradient(145deg, #2d1f0a, #1a1208);
+  border: 1px solid rgba(201,146,42,0.5); border-radius: 10px;
+  padding: 2rem; max-width: 480px; width: 92%;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 40px rgba(201,146,42,0.1);
+  transform: scale(0.9) translateY(20px); transition: transform 0.3s ease;
+  max-height: 90vh; overflow-y: auto;
+}
+.modal-bg.open .modal-box { transform: scale(1) translateY(0); }
+
+.modal-title {
+  font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 700;
+  color: var(--gold2); margin-bottom: 0.4rem;
+}
+.modal-sub { font-style: italic; color: var(--sand3); margin-bottom: 1.4rem; font-size: 0.9rem; }
+.modal-close {
+  float: right; background: none; border: none; color: var(--sand3);
+  font-size: 1.4rem; cursor: pointer; margin-top: -4px;
+}
+.modal-close:hover { color: var(--gold2); }
+
+.trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+.trade-item {
+  padding: 12px 10px; border: 1px solid rgba(201,146,42,0.25); border-radius: 6px;
+  background: rgba(0,0,0,0.3); cursor: pointer; text-align: center;
+  transition: all 0.2s;
+}
+.trade-item:hover { border-color: var(--gold2); background: rgba(201,146,42,0.1); }
+.trade-item.selected { border-color: var(--gold2); background: rgba(201,146,42,0.15); }
+.ti-icon { font-size: 2rem; margin-bottom: 4px; }
+.ti-name { font-family: 'Cinzel', serif; font-size: 0.82rem; color: var(--sand); }
+.ti-price { font-size: 0.75rem; color: var(--gold3); margin-top: 3px; }
+
+.qty-control {
+  display: flex; align-items: center; gap: 10px; justify-content: center; margin: 1rem 0;
+}
+.qty-btn {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(201,146,42,0.4);
+  background: rgba(45,26,8,0.8); color: var(--gold2); font-size: 1.1rem;
+  cursor: pointer; transition: all 0.2s;
+}
+.qty-btn:hover { background: rgba(201,146,42,0.2); }
+.qty-display { font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--gold2); min-width: 40px; text-align: center; }
+
+.total-cost { text-align: center; font-style: italic; color: var(--sand3); margin-bottom: 1rem; }
+.total-cost span { color: var(--gold2); font-family: 'Cinzel', serif; }
+
+/* ══════════════════════════════════════════
+   NOTIFICATION
+══════════════════════════════════════════ */
+.notif {
+  position: fixed; top: 70px; left: 50%; transform: translateX(-50%) translateY(-80px);
+  z-index: 200;
+  background: linear-gradient(90deg, rgba(29,18,5,0.98), rgba(45,26,8,0.98));
+  border: 1px solid rgba(201,146,42,0.5); border-radius: 50px;
+  padding: 10px 24px; font-size: 0.88rem; color: var(--sand);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 20px rgba(201,146,42,0.15);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  white-space: nowrap; font-family: 'Cinzel', serif; letter-spacing: 1px;
+}
+.notif.show { transform: translateX(-50%) translateY(0); }
+
+/* ══════════════════════════════════════════
+   WIN / LOSE screens
+══════════════════════════════════════════ */
+#winScreen, #loseScreen {
+  align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(ellipse at center, #2d1f0a, #0d0904);
+}
+
+.result-icon { font-size: 5rem; margin-bottom: 1rem; animation: resultBounce 1.5s ease-in-out infinite; }
+@keyframes resultBounce { 0%,100%{transform:scale(1) rotate(-5deg)} 50%{transform:scale(1.1) rotate(5deg)} }
+
+.result-title {
+  font-family: 'Cinzel', serif; font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 900; margin-bottom: 0.5rem;
+}
+.result-title.win { color: var(--gold2); text-shadow: 0 0 40px rgba(232,184,75,0.5); }
+.result-title.lose { color: var(--rust2); text-shadow: 0 0 40px rgba(184,92,58,0.4); }
+
+.result-sub { font-size: 1.1rem; font-style: italic; color: var(--sand3); margin-bottom: 0.5rem; }
+
+.result-stats {
+  display: flex; gap: 24px; justify-content: center; margin: 2rem 0;
+  flex-wrap: wrap;
+}
+.rstat { text-align: center; }
+.rstat-val { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--gold2); }
+.rstat-lbl { font-size: 0.8rem; color: var(--sand3); letter-spacing: 2px; text-transform: uppercase; }
+
+.btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ══════════════════════════════════════════
+   EVENT CARD (random events)
+══════════════════════════════════════════ */
+.event-card {
+  background: linear-gradient(135deg, rgba(45,26,8,0.98), rgba(13,10,4,0.98));
+  border: 1px solid rgba(201,146,42,0.45); border-radius: 8px;
+  padding: 1.5rem; max-width: 380px; width: 92%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+  transform: scale(0.9) translateY(20px); transition: transform 0.3s;
+}
+.modal-bg.open .event-card { transform: scale(1) translateY(0); }
+.ec-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+.ec-title { font-family: 'Cinzel', serif; font-size: 1.15rem; color: var(--gold2); margin-bottom: 0.5rem; }
+.ec-desc { font-style: italic; color: var(--sand3); line-height: 1.7; margin-bottom: 1.2rem; font-size: 0.92rem; }
+.ec-choices { display: flex; flex-direction: column; gap: 8px; }
+.ec-choice {
+  padding: 10px 14px; background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(201,146,42,0.25); border-radius: 5px;
+  cursor: pointer; font-size: 0.85rem; color: var(--sand);
+  transition: all 0.2s; text-align: left;
+}
+.ec-choice:hover { background: rgba(201,146,42,0.12); border-color: var(--gold2); color: var(--gold2); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+::-webkit-scrollbar-thumb { background: rgba(201,146,42,0.3); border-radius: 2px; }
+
+/* Objective bar */
+.objective-bar {
+  padding: 8px 16px;
+  background: rgba(26,58,110,0.2); border-bottom: 1px solid rgba(42,82,152,0.3);
+  font-size: 0.8rem; color: var(--sand3); display: flex; align-items: center; gap: 12px;
+  flex-wrap: wrap;
+}
+.obj-item { display: flex; align-items: center; gap: 6px; }
+.obj-check { font-size: 0.85rem; }
+.obj-done { color: var(--jade2); }
+.obj-todo { color: var(--sand3); }
+.obj-bar { height: 4px; width: 80px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+.obj-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold2)); border-radius: 2px; transition: width 0.5s; }
+
+/* Level progress */
+.level-progress { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--sand3); white-space: nowrap; }
+.lp-dots { display: flex; gap: 3px; }
+.lp-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(201,146,42,0.3); }
+.lp-dot.done { background: var(--gold2); border-color: var(--gold2); }
+.lp-dot.current { background: rgba(201,146,42,0.5); border-color: var(--gold2); animation: dotPulse 1s ease-in-out infinite; }
+@keyframes dotPulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
+
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">✨ Welcome!</div>
+
+<!-- ════════════════════════════════════════
+     TITLE SCREEN
+════════════════════════════════════════ -->
+<div id="titleScreen" class="screen active">
+  <div class="stars-bg" id="starsBg"></div>
+  <div class="desert-horizon">
+    <div class="dune" style="width:700px;height:140px;bottom:-30px;left:-100px;"></div>
+    <div class="dune" style="width:500px;height:110px;bottom:-20px;right:-80px;"></div>
+    <div class="dune" style="width:400px;height:90px;bottom:-10px;left:30%;"></div>
+  </div>
+  <div class="title-content">
+    <div class="game-logo">🐪 SILK ROAD<br>EMPIRES</div>
+    <div class="logo-sub">Master Commerce · Build Alliances · Rule the Ancient World</div>
+    <div class="camel-parade">🐫🏺🗺️🧭🏛️</div>
+    <div class="title-desc">
+      Lead your merchant empire across the ancient Silk Road. Forge alliances, command caravans, trade exotic goods, and outwit rivals to become the greatest merchant lord of the age.
+    </div>
+    <div>
+      <button class="btn-primary" onclick="showLevelSelect()">BEGIN YOUR JOURNEY</button>
+    </div>
+    <div>
+      <button class="btn-secondary" onclick="showTutorial()">HOW TO PLAY</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     LEVEL SELECT
+════════════════════════════════════════ -->
+<div id="levelScreen" class="screen">
+  <div class="level-header">⚔️ CHOOSE YOUR CAMPAIGN</div>
+  <div class="level-sub">Each level brings greater challenges and richer rewards</div>
+  <div class="levels-grid" id="levelsGrid"></div>
+  <div style="margin-top:1.5rem">
+    <button class="btn-secondary" onclick="showScreen('titleScreen')">← BACK</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     GAME SCREEN
+════════════════════════════════════════ -->
+<div id="gameScreen" class="screen">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="tb-title">🐪 SILK ROAD</div>
+    <div class="resources">
+      <div class="res-pill" id="res-gold"><span class="res-icon">🪙</span><span class="res-val" id="val-gold">500</span><span class="res-lbl">gold</span></div>
+      <div class="res-pill" id="res-food"><span class="res-icon">🌾</span><span class="res-val" id="val-food">30</span><span class="res-lbl">food</span></div>
+      <div class="res-pill" id="res-rep"><span class="res-icon">⭐</span><span class="res-val" id="val-rep">20</span><span class="res-lbl">rep</span></div>
+      <div class="res-pill" id="res-inf"><span class="res-icon">🕊️</span><span class="res-val" id="val-inf">5</span><span class="res-lbl">influence</span></div>
+    </div>
+    <div class="tb-right">
+      <div class="round-badge">ROUND <span class="round-fill" id="roundNum">1</span> / <span id="maxRounds">12</span></div>
+      <button class="btn-sm" onclick="endTurn()">⏭ END TURN</button>
+      <button class="btn-sm" onclick="showScreen('levelScreen')">✕ QUIT</button>
+    </div>
+  </div>
+
+  <!-- OBJECTIVE BAR -->
+  <div class="objective-bar" id="objectiveBar">
+    <span style="font-family:'Cinzel',serif;color:var(--gold3);font-size:0.75rem;letter-spacing:2px;">OBJECTIVES:</span>
+    <!-- filled by JS -->
+  </div>
+
+  <!-- BODY -->
+  <div class="game-body">
+    <!-- LEFT PANEL -->
+    <div class="side-panel">
+      <div class="panel-section">
+        <div class="section-title">🐫 CARAVANS</div>
+        <div id="caravanList"></div>
+        <button class="action-btn aby" style="width:100%;margin-top:6px" onclick="openHireCaravan()">+ HIRE CARAVAN</button>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-title">⚔️ ALLIANCES</div>
+        <div id="allianceList"></div>
+      </div>
+
+      <div class="panel-section" style="flex:1">
+        <div class="section-title">📜 EVENT LOG</div>
+        <div class="event-log" id="eventLog"></div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-container">
+      <canvas id="mapCanvas"></canvas>
+      <div class="city-tooltip" id="cityTooltip">
+        <div class="ct-name" id="ct-name"></div>
+        <div class="ct-info" id="ct-info"></div>
+        <div class="ct-goods" id="ct-goods"></div>
+      </div>
+      <div class="map-overlay">
+        <button class="map-btn active" id="modeMove" onclick="setMode('move')">🗺 MOVE</button>
+        <button class="map-btn" id="modeTrade" onclick="setMode('trade')">🏺 TRADE</button>
+        <button class="map-btn" id="modeAlliance" onclick="setMode('alliance')">🤝 ALLY</button>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="side-panel right">
+      <div class="panel-section">
+        <div class="section-title">🏺 YOUR CARGO</div>
+        <div id="cargoList"></div>
+      </div>
+      <div class="panel-section">
+        <div class="section-title">🛒 ACTIONS</div>
+        <div class="action-grid">
+          <button class="action-btn abn" onclick="openTradeModal()">🏺<br>BUY GOODS</button>
+          <button class="action-btn abg" onclick="sellGoods()">💰<br>SELL CARGO</button>
+          <button class="action-btn abr" onclick="sabotageRival()">🗡<br>SABOTAGE</button>
+          <button class="action-btn aby" onclick="hireSpy()">🕵<br>HIRE SPY</button>
+          <button class="action-btn abn" onclick="buildOutpost()">🏛<br>OUTPOST</button>
+          <button class="action-btn abg" onclick="donateToCity()">🎁<br>DONATE</button>
+        </div>
+        <button class="action-full" onclick="callForTribute()">👑 DEMAND TRIBUTE</button>
+      </div>
+      <div class="panel-section" style="flex:1">
+        <div class="section-title">📊 MARKET PRICES</div>
+        <div id="marketList"></div>
+        <button class="action-btn aby" style="width:100%;margin-top:8px" onclick="fluctuateMarket()">📈 FLUCTUATE MARKET</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     WIN SCREEN
+════════════════════════════════════════ -->
+<div id="winScreen" class="screen">
+  <div class="result-icon">🏆</div>
+  <div class="result-title win">EMPIRE ESTABLISHED!</div>
+  <div class="result-sub">Your legend echoes from Chang'an to Constantinople</div>
+  <div class="result-stats">
+    <div class="rstat"><div class="rstat-val" id="win-gold">0</div><div class="rstat-lbl">Gold Earned</div></div>
+    <div class="rstat"><div class="rstat-val" id="win-trades">0</div><div class="rstat-lbl">Trades Made</div></div>
+    <div class="rstat"><div class="rstat-val" id="win-rep">0</div><div class="rstat-lbl">Reputation</div></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn-primary" onclick="nextLevel()">NEXT LEVEL →</button>
+    <button class="btn-secondary" onclick="showScreen('levelScreen')">LEVEL SELECT</button>
+  </div>
+</div>
+
+<!-- LOSE SCREEN -->
+<div id="loseScreen" class="screen">
+  <div class="result-icon">💀</div>
+  <div class="result-title lose">CARAVAN LOST</div>
+  <div class="result-sub" id="loseReason">Your empire crumbled to dust...</div>
+  <div style="margin:2rem 0">
+    <button class="btn-primary" onclick="restartLevel()">🔄 TRY AGAIN</button>
+    <br><br>
+    <button class="btn-secondary" onclick="showScreen('levelScreen')">LEVEL SELECT</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     MODALS
+════════════════════════════════════════ -->
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox"><!-- filled by JS --></div>
+</div>
+
+<!-- EVENT MODAL -->
+<div class="modal-bg" id="eventModalBg">
+  <div class="event-card" id="eventCard"><!-- filled by JS --></div>
+</div>
+
+<!-- TUTORIAL MODAL -->
+<div class="modal-bg" id="tutorialBg" onclick="closeTutorial()">
+  <div class="modal-box" onclick="e=>e.stopPropagation()">
+    <button class="modal-close" onclick="closeTutorial()">✕</button>
+    <div class="modal-title">📜 How to Play</div>
+    <div class="modal-sub">The Art of the Ancient Merchant</div>
+    <div style="font-size:0.88rem;color:var(--sand3);line-height:1.9">
+      <b style="color:var(--gold2)">🗺 The Map</b> — Click cities to see what goods they produce. Select a caravan then click a city to move it there.<br><br>
+      <b style="color:var(--gold2)">🐫 Caravans</b> — Your mobile trading units. Move them across the Silk Road to buy low and sell high. Keep them fed!<br><br>
+      <b style="color:var(--gold2)">🏺 Trade</b> — Buy goods where they're cheap, transport them to cities where they're expensive. Profit!<br><br>
+      <b style="color:var(--gold2)">🤝 Alliances</b> — Build relationships with rival factions. Allies give trade bonuses; enemies may attack.<br><br>
+      <b style="color:var(--gold2)">⭐ Reputation</b> — High reputation unlocks better prices and prevents attacks. Donate to cities to build rep.<br><br>
+      <b style="color:var(--gold2)">🎯 Objectives</b> — Complete level objectives before rounds run out to win!<br><br>
+      <b style="color:var(--gold2)">⚡ Events</b> — Random events (storms, bandits, festivals) occur each turn. Your choices matter!
+    </div>
+    <br>
+    <button class="btn-primary" onclick="closeTutorial()">UNDERSTOOD!</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════════════
+
+const LEVELS = [
+  {
+    id:1, name:'The Merchant\'s First Step', region:'Persia',
+    badge:'🏺', desc:'Learn the basics of trade across the Persian highlands. Buy silk and spices, reach Constantinople.',
+    targetGold:800, targetRep:40, targetTrades:5,
+    rounds:12, startGold:400, startFood:25, caravans:1,
+    difficulty:1, unlocked:true
+  },
+  {
+    id:2, name:'The Spice Wars', region:'Arabia',
+    badge:'🌶️', desc:'Navigate the treacherous Arabian spice markets. Rival merchants will sabotage your routes.',
+    targetGold:1500, targetRep:65, targetTrades:10,
+    rounds:15, startGold:600, startFood:35, caravans:2,
+    difficulty:2, unlocked:false
+  },
+  {
+    id:3, name:'The Dragon\'s Road', region:'China',
+    badge:'🐉', desc:'The legendary route to Chang\'an. Trade jade and silk while navigating imperial politics.',
+    targetGold:3000, targetRep:80, targetTrades:18,
+    rounds:18, startGold:900, startFood:50, caravans:3,
+    difficulty:3, unlocked:false
+  },
+  {
+    id:4, name:'Mongol Crossroads', region:'Central Asia',
+    badge:'⚔️', desc:'The Mongol empire controls the crossroads. Pay tribute or forge alliances to survive.',
+    targetGold:5000, targetRep:90, targetTrades:25,
+    rounds:20, startGold:1200, startFood:60, caravans:3,
+    difficulty:4, unlocked:false
+  },
+  {
+    id:5, name:'Sultan of All Roads', region:'Global',
+    badge:'👑', desc:'Unite the entire Silk Road under your banner. Master all trade routes and defeat every rival.',
+    targetGold:10000, targetRep:100, targetTrades:50,
+    rounds:25, startGold:2000, startFood:80, caravans:4,
+    difficulty:5, unlocked:false
+  }
+];
+
+const CITIES = [
+  { id:'rome',     name:'Rome',           x:0.08, y:0.25, flag:'🏛️', produces:['marble','wine','iron'],       buys:['silk','spices','ivory'],  pop:800000, wealth:90 },
+  { id:'carthage', name:'Carthage',       x:0.12, y:0.40, flag:'⚓', produces:['olive oil','grain','purple dye'], buys:['silk','gold','ivory'], pop:300000, wealth:70 },
+  { id:'alex',     name:'Alexandria',     x:0.22, y:0.38, flag:'📚', produces:['papyrus','glass','grain'],     buys:['spices','silk','incense'], pop:500000, wealth:85 },
+  { id:'const',    name:'Constantinople', x:0.28, y:0.22, flag:'🔱', produces:['iron','dye','wine'],           buys:['silk','spices','jade'],   pop:600000, wealth:88 },
+  { id:'antioch',  name:'Antioch',        x:0.33, y:0.32, flag:'🌿', produces:['glass','olive oil','dye'],     buys:['silk','incense','spices'], pop:250000, wealth:72 },
+  { id:'ctesiph',  name:'Ctesiphon',      x:0.42, y:0.33, flag:'🏰', produces:['dates','carpets','wool'],      buys:['silk','jade','spices'],   pop:200000, wealth:75 },
+  { id:'palmyra',  name:'Palmyra',        x:0.37, y:0.35, flag:'🌴', produces:['dates','incense','wool'],      buys:['silk','glass','wine'],    pop:150000, wealth:65 },
+  { id:'persep',   name:'Persepolis',     x:0.46, y:0.38, flag:'🦁', produces:['carpets','wool','lapis'],      buys:['silk','glass','marble'],  pop:100000, wealth:68 },
+  { id:'merv',     name:'Merv',           x:0.55, y:0.28, flag:'🌙', produces:['cotton','wool','horses'],      buys:['silk','spices','gold'],   pop:70000, wealth:60 },
+  { id:'samarca',  name:'Samarkand',      x:0.60, y:0.25, flag:'💎', produces:['glass','paper','horses'],      buys:['silk','spices','ivory'],  pop:80000, wealth:62 },
+  { id:'balkh',    name:'Balkh',          x:0.63, y:0.30, flag:'🏔️', produces:['lapis','horses','wool'],       buys:['silk','gold','cotton'],   pop:60000, wealth:55 },
+  { id:'taxila',   name:'Taxila',         x:0.68, y:0.40, flag:'🐘', produces:['ivory','cotton','spices'],     buys:['silk','gold','horses'],   pop:120000, wealth:70 },
+  { id:'patna',    name:'Pataliputra',    x:0.76, y:0.44, flag:'🌸', produces:['spices','cotton','ivory'],     buys:['silk','gold','horses'],   pop:400000, wealth:78 },
+  { id:'dunhuang', name:'Dunhuang',       x:0.79, y:0.28, flag:'🏮', produces:['silk','paper','jade'],         buys:['spices','horses','ivory'], pop:50000, wealth:72 },
+  { id:'changan',  name:'Chang\'an',      x:0.88, y:0.28, flag:'🐉', produces:['silk','jade','porcelain'],     buys:['horses','ivory','gold'],  pop:1000000, wealth:95 },
+];
+
+const ROADS = [
+  ['rome','carthage'],['rome','const'],['carthage','alex'],['alex','const'],
+  ['alex','antioch'],['const','antioch'],['antioch','palmyra'],['antioch','ctesiph'],
+  ['palmyra','ctesiph'],['ctesiph','persep'],['ctesiph','merv'],['persep','merv'],
+  ['merv','samarca'],['merv','balkh'],['samarca','balkh'],['balkh','taxila'],
+  ['taxila','patna'],['balkh','dunhuang'],['dunhuang','changan'],['samarca','dunhuang'],
+  ['taxila','dunhuang'],['patna','changan'],
+];
+
+const GOODS = [
+  { id:'silk',      name:'Silk',       icon:'🪡', basePrice:40, weight:1 },
+  { id:'spices',    name:'Spices',     icon:'🌶️', basePrice:35, weight:1 },
+  { id:'jade',      name:'Jade',       icon:'💚', basePrice:55, weight:2 },
+  { id:'ivory',     name:'Ivory',      icon:'🦷', basePrice:45, weight:2 },
+  { id:'gold',      name:'Gold',       icon:'🪙', basePrice:60, weight:2 },
+  { id:'horses',    name:'Horses',     icon:'🐎', basePrice:50, weight:3 },
+  { id:'incense',   name:'Incense',    icon:'🕯️', basePrice:30, weight:1 },
+  { id:'porcelain', name:'Porcelain',  icon:'🏺', basePrice:38, weight:2 },
+  { id:'wool',      name:'Wool',       icon:'🐑', basePrice:18, weight:2 },
+  { id:'grain',     name:'Grain',      icon:'🌾', basePrice:12, weight:3 },
+];
+
+const FACTIONS = [
+  { id:'persia',  name:'Persian Satraps', flag:'🦁', relation:30, color:'#c9922a' },
+  { id:'arabia',  name:'Arabian Traders', flag:'🌙', relation:50, color:'#2a8b6a' },
+  { id:'mongol',  name:'Mongol Khans',    flag:'⚔️', relation:10, color:'#8b2a2a' },
+  { id:'india',   name:'Indian Princes',  flag:'🐘', relation:60, color:'#6a2a8b' },
+  { id:'china',   name:'Han Dynasty',     flag:'🐉', relation:40, color:'#8b2a6a' },
+];
+
+const RANDOM_EVENTS = [
+  {
+    icon:'🌪️', title:'Desert Sandstorm',
+    desc:'A ferocious sandstorm batters your caravan! The desert shows no mercy.',
+    choices:[
+      { text:'Push through the storm (-15 food, keep route)', fn: g => { g.food=Math.max(0,g.food-15); addLog('⚠️ Pushed through the storm. Lost 15 food.','bad'); } },
+      { text:'Wait it out (skip 1 caravan move, save food)',  fn: g => { addLog('🏕️ Waited out the storm safely.','neutral'); } },
+      { text:'Pay local guide to find shelter (-50 gold, +5 rep)', fn: g => { g.gold-=50; g.rep+=5; addLog('🧭 Local guide led you to shelter.','good'); } }
+    ]
+  },
+  {
+    icon:'🗡️', title:'Bandit Ambush!',
+    desc:'Raiders have spotted your caravan on the mountain pass. They demand your goods or blood.',
+    choices:[
+      { text:'Fight them off! (-20 food, +10 rep, chance to lose)', fn: g => { const win=Math.random()>0.4; if(win){g.food-=20;g.rep+=10;addLog('⚔️ Fought off the bandits heroically!','good');}else{g.gold=Math.max(0,g.gold-100);addLog('💀 Lost the fight. 100 gold taken.','bad');} } },
+      { text:'Pay tribute (-100 gold)', fn: g => { g.gold=Math.max(0,g.gold-100); addLog('💸 Paid the bandits 100 gold to pass.','neutral'); } },
+      { text:'Bribe your way out (-60 gold, -5 rep)', fn: g => { g.gold=Math.max(0,g.gold-60);g.rep=Math.max(0,g.rep-5); addLog('🤫 Bribed the bandits. They let you pass.','neutral'); } }
+    ]
+  },
+  {
+    icon:'🎉', title:'Grand Bazaar Festival',
+    desc:'A great bazaar festival is happening in the city! Merchants from across the world have gathered.',
+    choices:[
+      { text:'Trade aggressively (+120 gold, -10 food)', fn: g => { g.gold+=120; g.food=Math.max(0,g.food-10); addLog('🏺 Made excellent trades at the festival!','good'); } },
+      { text:'Schmooze with nobles (+20 rep, +2 influence)', fn: g => { g.rep+=20; g.influence+=2; addLog('👑 Made powerful friends at the festival.','good'); } },
+      { text:'Rest and enjoy (restore food +15)', fn: g => { g.food+=15; addLog('🍖 Rested well at the festival.','good'); } }
+    ]
+  },
+  {
+    icon:'🦠', title:'Disease in the Caravan',
+    desc:'Illness has spread through your caravan. Camels are sick and men are weak.',
+    choices:[
+      { text:'Buy medicine from local healer (-80 gold, recover)', fn: g => { g.gold=Math.max(0,g.gold-80); g.food+=10; addLog('💊 Bought medicine. Caravan recovers.','good'); } },
+      { text:'Press on and hope for the best (-20 food risk)', fn: g => { const ok=Math.random()>0.5; if(ok){addLog('😅 Somehow the illness passed on its own.','neutral');}else{g.food=Math.max(0,g.food-20); addLog('😰 Illness worsened. Lost 20 food.','bad');} } }
+    ]
+  },
+  {
+    icon:'🌧️', title:'Monsoon Rains',
+    desc:'Unexpected monsoon rains have flooded the road ahead. Your route is blocked.',
+    choices:[
+      { text:'Take the mountain detour (lose 1 round movement)', fn: g => { addLog('🏔️ Took the mountain pass. Safe but slow.','neutral'); } },
+      { text:'Bribe river ferryman (-40 gold, keep on schedule)', fn: g => { g.gold=Math.max(0,g.gold-40); addLog('🚤 Ferried across the flooded road.','good'); } }
+    ]
+  },
+  {
+    icon:'🤝', title:'Stranger on the Road',
+    desc:'A lone traveller approaches. They claim to carry valuable information about rival caravans.',
+    choices:[
+      { text:'Pay for intel (-30 gold, learn rival positions)', fn: g => { g.gold=Math.max(0,g.gold-30); g.influence+=3; addLog('🕵️ Bought useful intelligence. +3 influence.','good'); } },
+      { text:'Ignore the stranger (continue on)', fn: g => { addLog('🚶 Ignored the stranger. Nothing lost.','neutral'); } },
+      { text:'Invite them to join (+1 influence, chance of betrayal)', fn: g => { const ok=Math.random()>0.35; if(ok){g.influence+=2;addLog('🤝 The stranger joined and proved useful.','good');}else{g.gold=Math.max(0,g.gold-80);addLog('🗡️ The stranger was a spy! Lost 80 gold.','bad');} } }
+    ]
+  },
+];
+
+// ═══════════════════════════════════════════════════════
+//  GAME STATE
+// ═══════════════════════════════════════════════════════
+
+let G = {}; // game state
+let currentLevel = 0;
+let unlockedLevels = [0];
+let selectedCaravan = null;
+let mapMode = 'move';
+let totalTrades = 0;
+let canvas, ctx;
+
+function initGame(levelIdx) {
+  const lv = LEVELS[levelIdx];
+  currentLevel = levelIdx;
+  totalTrades = 0;
+  selectedCaravan = null;
+  mapMode = 'move';
+
+  // Market prices (fluctuate per level)
+  const market = {};
+  GOODS.forEach(g => {
+    market[g.id] = Math.round(g.basePrice * (0.8 + Math.random()*0.5));
+  });
+
+  // City prices (buy/sell spreads)
+  const cityPrices = {};
+  CITIES.forEach(c => {
+    cityPrices[c.id] = {};
+    GOODS.forEach(g => {
+      const base = market[g.id];
+      cityPrices[c.id][g.id] = {
+        buy: Math.round(base * (c.produces.includes(g.id) ? 0.65 : 1.1) * (0.9+Math.random()*0.3)),
+        sell: Math.round(base * (c.buys.includes(g.id) ? 1.35 : 0.85) * (0.9+Math.random()*0.3))
+      };
+    });
+  });
+
+  // Caravans
+  const caravans = [];
+  const startCities = ['rome','alex','merv','changan'];
+  for (let i = 0; i < lv.caravans; i++) {
+    caravans.push({
+      id: i+1, name: ['Al-Rashid\'s Train','Silk Wanderer','Desert Wind','Golden Horde'][i],
+      icon: ['🐫','🐪','🏺','⚔️'][i],
+      cityId: startCities[i % startCities.length],
+      cargo: [], maxCargo: 8, status: 'idle', moving: false,
+      camelHealth: 100,
+    });
+  }
+
+  // Factions
+  const factions = FACTIONS.map(f => ({...f, relation: f.relation + Math.floor(Math.random()*20-10)}));
+
+  G = {
+    level: levelIdx, round: 1, maxRounds: lv.rounds,
+    gold: lv.startGold, food: lv.startFood, rep: lv.startRep || 20, influence: 5,
+    caravans, factions, market, cityPrices,
+    eventQueue: [],
+    tradesDone: 0,
+    outposts: [],
+    sabotages: 0,
+  };
+
+  renderLevelUI(lv);
+  renderAll();
+  setTimeout(() => {
+    addLog('🐪 Your merchant empire begins its journey. May fortune favour the bold!','info');
+    addLog(`🎯 Objective: Reach ${lv.targetGold} gold, ${lv.targetRep} reputation, ${lv.targetTrades} trades.`,'info');
+  }, 300);
+}
+
+// ═══════════════════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════════════════
+
+function renderLevelUI(lv) {
+  document.getElementById('roundNum').textContent = G.round;
+  document.getElementById('maxRounds').textContent = G.maxRounds;
+  renderObjectives(lv);
+}
+
+function renderObjectives(lv) {
+  const bar = document.getElementById('objectiveBar');
+  const pGold = Math.min(100, Math.round(G.gold / lv.targetGold * 100));
+  const pRep  = Math.min(100, Math.round(G.rep / lv.targetRep * 100));
+  const pTrd  = Math.min(100, Math.round(G.tradesDone / lv.targetTrades * 100));
+  bar.innerHTML = `
+    <span style="font-family:'Cinzel',serif;color:var(--gold3);font-size:0.72rem;letter-spacing:2px;">OBJECTIVES:</span>
+    <div class="obj-item"><span class="obj-check ${G.gold>=lv.targetGold?'obj-done':'obj-todo'}">${G.gold>=lv.targetGold?'✅':'🪙'}</span>
+      <span style="font-size:0.8rem">Gold ${G.gold}/${lv.targetGold}</span>
+      <div class="obj-bar"><div class="obj-fill" style="width:${pGold}%"></div></div>
+    </div>
+    <div class="obj-item"><span class="obj-check ${G.rep>=lv.targetRep?'obj-done':'obj-todo'}">${G.rep>=lv.targetRep?'✅':'⭐'}</span>
+      <span style="font-size:0.8rem">Rep ${G.rep}/${lv.targetRep}</span>
+      <div class="obj-bar"><div class="obj-fill" style="width:${pRep}%"></div></div>
+    </div>
+    <div class="obj-item"><span class="obj-check ${G.tradesDone>=lv.targetTrades?'obj-done':'obj-todo'}">${G.tradesDone>=lv.targetTrades?'✅':'🏺'}</span>
+      <span style="font-size:0.8rem">Trades ${G.tradesDone}/${lv.targetTrades}</span>
+      <div class="obj-bar"><div class="obj-fill" style="width:${pTrd}%"></div></div>
+    </div>
+    <div class="level-progress">
+      <span>RD:</span>
+      <div class="lp-dots">${Array.from({length:G.maxRounds},(_,i)=>`<div class="lp-dot ${i<G.round-1?'done':i===G.round-1?'current':''}"></div>`).join('')}</div>
+    </div>
+  `;
+}
+
+function renderAll() {
+  renderStats();
+  renderCaravans();
+  renderCargo();
+  renderAlliances();
+  renderMarket();
+  drawMap();
+}
+
+function renderStats() {
+  ['gold','food','rep','inf'].forEach(k => {
+    const key = k === 'inf' ? 'influence' : k;
+    document.getElementById('val-'+k).textContent = Math.round(G[key]);
+  });
+  renderObjectives(LEVELS[currentLevel]);
+  document.getElementById('roundNum').textContent = G.round;
+}
+
+function renderCaravans() {
+  const list = document.getElementById('caravanList');
+  list.innerHTML = '';
+  G.caravans.forEach(c => {
+    const city = CITIES.find(x=>x.id===c.cityId);
+    const div = document.createElement('div');
+    div.className = `caravan-item ${selectedCaravan===c.id?'selected':''}`;
+    div.onclick = () => { selectedCaravan = selectedCaravan===c.id?null:c.id; renderCaravans(); drawMap(); };
+    div.innerHTML = `
+      <div class="ci-icon">${c.icon}</div>
+      <div class="ci-info">
+        <div class="ci-name">${c.name}</div>
+        <div class="ci-sub">📍 ${city?city.name:'Traveling'} · 📦 ${c.cargo.length}/${c.maxCargo}</div>
+      </div>
+      <span class="ci-badge ${c.status==='moving'?'badge-moving':c.camelHealth<30?'badge-danger':'badge-idle'}">${c.status==='moving'?'MOVING':c.camelHealth<30?'WEAK':'IDLE'}</span>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function renderCargo() {
+  const list = document.getElementById('cargoList');
+  list.innerHTML = '';
+  const cv = G.caravans.find(c=>c.id===selectedCaravan) || G.caravans[0];
+  if (!cv) return;
+  if (cv.cargo.length === 0) {
+    list.innerHTML = '<div style="color:var(--sand3);font-size:0.82rem;font-style:italic;text-align:center;padding:8px">Empty holds</div>';
+    return;
+  }
+  const grouped = {};
+  cv.cargo.forEach(item => { grouped[item]=( grouped[item]||0)+1; });
+  Object.entries(grouped).forEach(([id,qty]) => {
+    const g = GOODS.find(x=>x.id===id);
+    const div = document.createElement('div');
+    div.className = 'good-row';
+    div.innerHTML = `<span class="gr-icon">${g.icon}</span><span class="gr-name">${g.name}</span><span class="gr-qty">×${qty}</span><span class="gr-val">${g.basePrice*qty}g</span>`;
+    list.appendChild(div);
+  });
+}
+
+function renderAlliances() {
+  const list = document.getElementById('allianceList');
+  list.innerHTML = '';
+  G.factions.forEach(f => {
+    const rel = Math.max(0,Math.min(100,f.relation));
+    const color = rel>60?'#28a06e':rel>30?'#c9922a':'#9b2335';
+    const div = document.createElement('div');
+    div.className = 'alliance-item';
+    div.innerHTML = `
+      <div class="ai-flag">${f.flag}</div>
+      <div class="ai-info">
+        <div class="ai-name">${f.name}</div>
+        <div class="ai-rel">${rel>70?'Allied 🤝':rel>40?'Neutral':'Hostile ⚔️'} · ${rel}%</div>
+        <div class="ai-bar"><div class="ai-fill" style="width:${rel}%;background:${color}"></div></div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function renderMarket() {
+  const list = document.getElementById('marketList');
+  list.innerHTML = '';
+  GOODS.slice(0,8).forEach(g => {
+    const price = G.market[g.id];
+    const div = document.createElement('div');
+    div.className = 'good-row';
+    div.style.cursor='default';
+    div.innerHTML = `<span class="gr-icon">${g.icon}</span><span class="gr-name">${g.name}</span><span class="gr-val" style="color:var(--gold2)">${price}g</span>`;
+    list.appendChild(div);
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  MAP DRAWING
+// ═══════════════════════════════════════════════════════
+
+function drawMap() {
+  if (!canvas) return;
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  // Background desert gradient
+  const bg = ctx.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#1a1005');
+  bg.addColorStop(0.4,'#231508');
+  bg.addColorStop(1,'#0d0904');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,W,H);
+
+  // Desert texture dots
+  ctx.fillStyle='rgba(255,220,100,0.03)';
+  for(let i=0;i<200;i++){
+    ctx.beginPath();
+    ctx.arc(Math.random()*W,Math.random()*H,Math.random()*3,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  // Roads
+  ROADS.forEach(([a,b]) => {
+    const ca = CITIES.find(c=>c.id===a), cb = CITIES.find(c=>c.id===b);
+    if (!ca||!cb) return;
+    ctx.beginPath();
+    ctx.moveTo(ca.x*W, ca.y*H);
+    // bezier for organic feel
+    const mx=(ca.x+cb.x)/2*W, my=(ca.y+cb.y)/2*H;
+    ctx.quadraticCurveTo(mx, my+(Math.random()>0.5?-1:1)*20, cb.x*W, cb.y*H);
+    ctx.strokeStyle='rgba(201,146,42,0.22)';
+    ctx.lineWidth=1.5;
+    ctx.setLineDash([5,8]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  // Cities
+  CITIES.forEach(c => {
+    const x = c.x*W, y = c.y*H;
+    const isSelected = selectedCaravan && G.caravans.find(cv=>cv.id===selectedCaravan)?.cityId===c.id;
+    const cv = G.caravans.find(v=>v.id===selectedCaravan);
+    const canMoveTo = cv && canReach(cv.cityId, c.id);
+
+    // Glow for reachable
+    if (canMoveTo && mapMode==='move') {
+      ctx.beginPath();
+      ctx.arc(x,y,18,0,Math.PI*2);
+      ctx.fillStyle='rgba(40,160,110,0.18)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x,y,18,0,Math.PI*2);
+      ctx.strokeStyle='rgba(40,160,110,0.6)';
+      ctx.lineWidth=1.5;
+      ctx.stroke();
+    }
+
+    // City circle
+    const grad = ctx.createRadialGradient(x,y,2,x,y,12);
+    grad.addColorStop(0, isSelected?'#e8b84b':'rgba(61,42,14,0.95)');
+    grad.addColorStop(1, 'rgba(29,18,5,0.9)');
+    ctx.beginPath();
+    ctx.arc(x,y,11,0,Math.PI*2);
+    ctx.fillStyle=grad;
+    ctx.fill();
+    ctx.strokeStyle = isSelected?'#e8b84b':'rgba(201,146,42,0.5)';
+    ctx.lineWidth=1.5;
+    ctx.stroke();
+
+    // City flag emoji
+    ctx.font='12px serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(c.flag,x,y);
+
+    // City name
+    ctx.fillStyle='rgba(213,180,120,0.9)';
+    ctx.font='bold 10px "Cinzel", serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='top';
+    ctx.fillText(c.name,x,y+14);
+  });
+
+  // Caravans
+  G.caravans.forEach(cv => {
+    const city = CITIES.find(c=>c.id===cv.cityId);
+    if (!city) return;
+    const x = city.x*W, y = city.y*H;
+    const isSelected = selectedCaravan===cv.id;
+
+    if (isSelected) {
+      ctx.beginPath();
+      ctx.arc(x,y,20,0,Math.PI*2);
+      ctx.strokeStyle='rgba(232,184,75,0.5)';
+      ctx.lineWidth=2;
+      ctx.setLineDash([4,4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    ctx.font='18px serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(cv.icon, x, y-22);
+  });
+
+  // Outposts
+  G.outposts.forEach(cid => {
+    const city = CITIES.find(c=>c.id===cid);
+    if (!city) return;
+    ctx.font='12px serif';
+    ctx.fillText('🏛️', city.x*W+14, city.y*H-14);
+  });
+}
+
+function canReach(fromId, toId) {
+  return ROADS.some(([a,b]) => (a===fromId&&b===toId)||(b===fromId&&a===toId));
+}
+
+// ═══════════════════════════════════════════════════════
+//  MAP INTERACTIONS
+// ═══════════════════════════════════════════════════════
+
+function setupMapInteraction() {
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX-rect.left)/rect.width;
+    const my = (e.clientY-rect.top)/rect.height;
+    const W = canvas.width, H = canvas.height;
+
+    let hovered = null;
+    CITIES.forEach(c => {
+      const dx=(c.x-mx)*W, dy=(c.y-my)*H;
+      if (Math.sqrt(dx*dx+dy*dy)<20) hovered=c;
+    });
+
+    const tt = document.getElementById('cityTooltip');
+    if (hovered) {
+      tt.style.display='block';
+      tt.style.left = (e.clientX-rect.left+20)+'px';
+      tt.style.top  = (e.clientY-rect.top-10)+'px';
+      document.getElementById('ct-name').textContent = hovered.flag+' '+hovered.name;
+      const city = CITIES.find(c=>c.id===hovered.id);
+      const prices = G.cityPrices[hovered.id];
+      document.getElementById('ct-info').innerHTML = `Pop: ${(hovered.pop/1000).toFixed(0)}k · Wealth: ${hovered.wealth}%<br>Produces: ${hovered.produces.join(', ')}`;
+      document.getElementById('ct-goods').innerHTML = hovered.buys.map(g=>{
+        const good = GOODS.find(x=>x.id===g);
+        return `<span class="ct-tag">${good?good.icon:''} ${g} +${prices?prices[g]?.sell:'-'}g</span>`;
+      }).join('');
+    } else {
+      tt.style.display='none';
+    }
+  });
+
+  canvas.addEventListener('click', e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx=(e.clientX-rect.left)/rect.width;
+    const my=(e.clientY-rect.top)/rect.height;
+    const W=canvas.width, H=canvas.height;
+
+    let clicked=null;
+    CITIES.forEach(c=>{
+      const dx=(c.x-mx)*W,dy=(c.y-my)*H;
+      if(Math.sqrt(dx*dx+dy*dy)<20) clicked=c;
+    });
+    if(!clicked) return;
+
+    if (mapMode==='move' && selectedCaravan) {
+      const cv=G.caravans.find(c=>c.id===selectedCaravan);
+      if(!cv) return;
+      if(clicked.id===cv.cityId) { showNotif('🐫 Already here!'); return; }
+      if(!canReach(cv.cityId, clicked.id)) { showNotif('❌ No direct road to '+clicked.name); return; }
+      moveCaravan(cv, clicked.id);
+    } else if (mapMode==='trade') {
+      if (selectedCaravan) openTradeAt(clicked.id);
+    } else if (mapMode==='alliance') {
+      // find faction near this city
+      openAllianceAt(clicked);
+    }
+  });
+}
+
+function moveCaravan(cv, targetId) {
+  const target = CITIES.find(c=>c.id===targetId);
+  const cost = Math.ceil(10 / (G.food>50?1:0.7));
+  if (G.food < cost) { showNotif('🌾 Not enough food!'); return; }
+  G.food -= cost;
+  cv.cityId = targetId;
+  cv.status = 'idle';
+  addLog(`🐫 <b>${cv.name}</b> traveled to <b>${target.name}</b>. Cost: ${cost} food.`,'neutral');
+  renderAll();
+  showNotif(`🐫 Moved to ${target.name}`);
+}
+
+// ═══════════════════════════════════════════════════════
+//  ACTIONS
+// ═══════════════════════════════════════════════════════
+
+let buyModalGood = null, buyModalQty = 1;
+
+function openTradeModal() {
+  const cv = G.caravans.find(c=>c.id===selectedCaravan)||G.caravans[0];
+  const city = CITIES.find(c=>c.id===cv?.cityId);
+  buyModalGood = null; buyModalQty = 1;
+
+  const avail = GOODS.filter(g => city?.produces.includes(g.id)||true).slice(0,6);
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">🏺 Buy Goods</div>
+    <div class="modal-sub">at ${city?city.flag+' '+city.name:'your location'}</div>
+    <div class="trade-grid" id="tradeGrid">
+      ${avail.map(g => {
+        const p = G.cityPrices[cv?.cityId]?.[g.id]?.buy || g.basePrice;
+        return `<div class="trade-item" id="ti-${g.id}" onclick="selectBuyGood('${g.id}')">
+          <div class="ti-icon">${g.icon}</div>
+          <div class="ti-name">${g.name}</div>
+          <div class="ti-price">${p}g each</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="qty-control">
+      <button class="qty-btn" onclick="changeBuyQty(-1)">−</button>
+      <div class="qty-display" id="qtyDisp">1</div>
+      <button class="qty-btn" onclick="changeBuyQty(1)">+</button>
+    </div>
+    <div class="total-cost">Total: <span id="totalCost">—</span></div>
+    <button class="btn-primary" onclick="confirmBuy()" style="width:100%">PURCHASE</button>
+  `;
+  openModal();
+}
+
+function openTradeAt(cityId) { openTradeModal(); }
+
+function selectBuyGood(id) {
+  buyModalGood=id;
+  document.querySelectorAll('.trade-item').forEach(el=>el.classList.remove('selected'));
+  document.getElementById('ti-'+id)?.classList.add('selected');
+  updateBuyCost();
+}
+
+function changeBuyQty(d) {
+  buyModalQty=Math.max(1,Math.min(5,buyModalQty+d));
+  document.getElementById('qtyDisp').textContent=buyModalQty;
+  updateBuyCost();
+}
+
+function updateBuyCost() {
+  if(!buyModalGood) return;
+  const cv=G.caravans.find(c=>c.id===selectedCaravan)||G.caravans[0];
+  const p=G.cityPrices[cv?.cityId]?.[buyModalGood]?.buy||GOODS.find(x=>x.id===buyModalGood)?.basePrice||30;
+  document.getElementById('totalCost').textContent=(p*buyModalQty)+'g';
+}
+
+function confirmBuy() {
+  if(!buyModalGood){showNotif('Select a good first!');return;}
+  const cv=G.caravans.find(c=>c.id===selectedCaravan)||G.caravans[0];
+  if(!cv){showNotif('No caravan selected');return;}
+  const g=GOODS.find(x=>x.id===buyModalGood);
+  const p=G.cityPrices[cv.cityId]?.[buyModalGood]?.buy||g.basePrice;
+  const total=p*buyModalQty;
+  if(G.gold<total){showNotif('Not enough gold!');return;}
+  if(cv.cargo.length+buyModalQty>cv.maxCargo){showNotif('Caravan is full!');return;}
+  G.gold-=total;
+  for(let i=0;i<buyModalQty;i++) cv.cargo.push(buyModalGood);
+  G.tradesDone++;
+  addLog(`🏺 Bought ${buyModalQty}× <b>${g.name}</b> for <b>${total}g</b>.`,'good');
+  showNotif(`Bought ${buyModalQty}× ${g.icon}${g.name}`);
+  closeModal();
+  renderAll();
+}
+
+function sellGoods() {
+  const cv=G.caravans.find(c=>c.id===selectedCaravan)||G.caravans[0];
+  if(!cv||cv.cargo.length===0){showNotif('No cargo to sell!');return;}
+  const city=CITIES.find(c=>c.id===cv.cityId);
+  let earned=0;
+  const sold={};
+  cv.cargo.forEach(id=>{
+    const p=G.cityPrices[cv.cityId]?.[id]?.sell||G.market[id]||20;
+    const bonus=city?.buys.includes(id)?1.15:1;
+    const profit=Math.round(p*bonus);
+    earned+=profit;
+    sold[id]=(sold[id]||0)+1;
+  });
+  const repGain=Math.floor(earned/80);
+  G.gold+=earned; G.rep+=repGain; G.tradesDone+=cv.cargo.length;
+  const details=Object.entries(sold).map(([id,q])=>{const g=GOODS.find(x=>x.id===id);return `${q}×${g?.icon}${g?.name}`;}).join(', ');
+  addLog(`💰 Sold cargo at <b>${city?.name}</b>: ${details}. Earned <b>${earned}g</b> +${repGain} rep.`,'good');
+  showNotif(`+${earned}g earned!`);
+  bumpRes('gold');
+  cv.cargo=[];
+  renderAll();
+  checkWinCondition();
+}
+
+function sabotageRival() {
+  if(G.influence<3){showNotif('🕊️ Not enough influence!');return;}
+  if(G.gold<80){showNotif('🪙 Need 80 gold!');return;}
+  G.influence-=3; G.gold-=80;
+  const fac=G.factions[Math.floor(Math.random()*G.factions.length)];
+  fac.relation=Math.max(0,fac.relation-15);
+  const goldGain=50+Math.floor(Math.random()*100);
+  G.gold+=goldGain;
+  addLog(`🗡️ Sabotaged <b>${fac.name}</b>'s caravan! Gained <b>${goldGain}g</b> and weakened their route.`,'bad');
+  showNotif(`🗡️ Sabotage successful! +${goldGain}g`);
+  renderAll();
+}
+
+function hireSpy() {
+  if(G.gold<120){showNotif('Need 120 gold to hire a spy');return;}
+  G.gold-=120; G.influence+=4;
+  addLog(`🕵️ Hired a spy network. <b>+4 influence</b>. Rival routes revealed.`,'info');
+  showNotif('🕵️ Spy hired! +4 influence');
+  renderAll();
+}
+
+function buildOutpost() {
+  const cv=G.caravans.find(c=>c.id===selectedCaravan)||G.caravans[0];
+  if(!cv){showNotif('Select a caravan first');return;}
+  if(G.gold<200){showNotif('Need 200 gold to build outpost');return;}
+  if(G.outposts.includes(cv.cityId)){showNotif('Outpost already here!');return;}
+  G.gold-=200; G.outposts.push(cv.cityId);
+  const city=CITIES.find(c=>c.id===cv.cityId);
+  addLog(`🏛️ Built a trading outpost in <b>${city?.name}</b>. +15% sell prices there.`,'good');
+  showNotif('🏛️ Outpost built!');
+  renderAll();
+}
+
+function donateToCity() {
+  if(G.gold<60){showNotif('Need 60 gold to donate');return;}
+  G.gold-=60; G.rep+=12;
+  const city=CITIES[Math.floor(Math.random()*CITIES.length)];
+  addLog(`🎁 Donated to <b>${city.name}</b>. Reputation grew to <b>${G.rep}</b>.`,'good');
+  showNotif('🎁 Donated! +12 reputation');
+  bumpRes('rep');
+  renderAll();
+  checkWinCondition();
+}
+
+function callForTribute() {
+  if(G.rep<60){showNotif('Need 60 reputation to demand tribute');return;}
+  if(G.influence<5){showNotif('Need 5 influence');return;}
+  G.influence-=5;
+  const gain=100+G.rep*2;
+  G.gold+=gain;
+  addLog(`👑 Demanded tribute from local lords. Received <b>${gain}g</b>.`,'good');
+  showNotif(`👑 Tribute received! +${gain}g`);
+  bumpRes('gold');
+  renderAll();
+}
+
+function openHireCaravan() {
+  if(G.gold<300){showNotif('Need 300 gold to hire a caravan');return;}
+  if(G.caravans.length>=4){showNotif('Maximum 4 caravans!');return;}
+  G.gold-=300;
+  const names=['River Fox','Night Wanderer','Sand Serpent','Mountain Wind'];
+  const icons=['🐪','🏺','⛺','🎪'];
+  const startCity=G.caravans[0]?.cityId||'rome';
+  const n=G.caravans.length;
+  G.caravans.push({
+    id:Date.now(), name:names[n%names.length], icon:icons[n%icons.length],
+    cityId:startCity, cargo:[], maxCargo:8, status:'idle', moving:false, camelHealth:100
+  });
+  addLog(`🐪 New caravan <b>${names[n%names.length]}</b> hired for 300g.`,'good');
+  showNotif('🐪 New caravan hired!');
+  renderAll();
+}
+
+function fluctuateMarket() {
+  if(G.gold<50){showNotif('Need 50 gold');return;}
+  G.gold-=50;
+  GOODS.forEach(g=>{
+    G.market[g.id]=Math.round(g.basePrice*(0.7+Math.random()*0.7));
+  });
+  addLog('📈 Market prices have shifted wildly! Buy low, sell high.','info');
+  showNotif('📈 Market fluctuated!');
+  renderMarket();
+  renderStats();
+}
+
+function openAllianceAt(city) {
+  const fac=G.factions[Math.floor(Math.random()*G.factions.length)];
+  const cost=50+Math.floor(Math.random()*100);
+  const box=document.getElementById('modalBox');
+  box.innerHTML=`
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">🤝 Forge Alliance</div>
+    <div class="modal-sub">Near ${city.flag} ${city.name}</div>
+    <div style="text-align:center;font-size:3rem;margin:1rem 0">${fac.flag}</div>
+    <div style="text-align:center;font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold2);margin-bottom:0.5rem">${fac.name}</div>
+    <div style="text-align:center;color:var(--sand3);font-style:italic;margin-bottom:1.2rem">Relation: ${fac.relation}% · ${fac.relation>60?'Friendly':'Neutral'}</div>
+    <div style="font-size:0.88rem;color:var(--sand3);margin-bottom:1.2rem;line-height:1.7">
+      Offering a gift of <b style="color:var(--gold2)">${cost}g</b> and ${Math.floor(cost/10)} influence will improve relations by 20 points. Strong alliances grant trade bonuses and protection from bandits.
+    </div>
+    <button class="btn-primary" onclick="forgeAlliance('${fac.id}',${cost})" style="width:100%">OFFER ${cost}g + ${Math.floor(cost/10)} influence</button>
+  `;
+  openModal();
+}
+
+function forgeAlliance(facId, cost) {
+  if(G.gold<cost){showNotif('Not enough gold!');return;}
+  if(G.influence<Math.floor(cost/10)){showNotif('Not enough influence!');return;}
+  G.gold-=cost; G.influence-=Math.floor(cost/10);
+  const fac=G.factions.find(f=>f.id===facId);
+  fac.relation=Math.min(100,fac.relation+20);
+  addLog(`🤝 Forged alliance with <b>${fac.name}</b>. Relation: <b>${fac.relation}%</b>.`,'good');
+  showNotif(`🤝 Alliance forged with ${fac.name}!`);
+  closeModal(); renderAll();
+}
+
+function setMode(m) {
+  mapMode=m;
+  ['move','trade','alliance'].forEach(x=>{
+    document.getElementById('mode'+x.charAt(0).toUpperCase()+x.slice(1))?.classList.toggle('active',x===m);
+  });
+  drawMap();
+}
+
+// ═══════════════════════════════════════════════════════
+//  TURN SYSTEM
+// ═══════════════════════════════════════════════════════
+
+function endTurn() {
+  G.round++;
+  if(G.round>G.maxRounds) { checkWinCondition(true); return; }
+
+  // Passive income from outposts
+  const passiveGold=G.outposts.length*25;
+  if(passiveGold>0){G.gold+=passiveGold; addLog(`🏛️ Outposts generated <b>${passiveGold}g</b> passive income.`,'good');}
+
+  // Food consumption
+  const foodCost=G.caravans.length*4;
+  G.food=Math.max(0,G.food-foodCost);
+  if(G.food===0){
+    G.rep=Math.max(0,G.rep-5);
+    addLog('⚠️ Caravans are starving! Reputation falling.','bad');
+  }
+
+  // Influence trickle
+  G.influence=Math.min(20,G.influence+1);
+
+  // Faction drift
+  G.factions.forEach(f=>{
+    f.relation=Math.max(0,Math.min(100,f.relation+(Math.random()>0.7?2:Math.random()>0.5?0:-1)));
+    if(f.relation<20&&Math.random()>0.7){
+      G.gold=Math.max(0,G.gold-40);
+      addLog(`⚔️ <b>${f.name}</b> raided your caravan! Lost 40 gold.`,'bad');
+    }
+  });
+
+  // Random event (every 2-3 turns)
+  if(Math.random()>0.55) triggerRandomEvent();
+
+  document.getElementById('roundNum').textContent=G.round;
+  addLog(`⏭️ <b>Round ${G.round}</b> begins. The trade winds blow.`,'neutral');
+  renderAll();
+  checkLoseCondition();
+}
+
+function triggerRandomEvent() {
+  const ev=RANDOM_EVENTS[Math.floor(Math.random()*RANDOM_EVENTS.length)];
+  const card=document.getElementById('eventCard');
+  card.innerHTML=`
+    <div style="text-align:center">
+      <div class="ec-icon">${ev.icon}</div>
+      <div class="ec-title">${ev.title}</div>
+    </div>
+    <div class="ec-desc">${ev.desc}</div>
+    <div class="ec-choices">
+      ${ev.choices.map((c,i)=>`<div class="ec-choice" onclick="resolveEvent(${i})">${c.text}</div>`).join('')}
+    </div>
+  `;
+  window._currentEvent=ev;
+  document.getElementById('eventModalBg').classList.add('open');
+}
+
+function resolveEvent(idx) {
+  const ev=window._currentEvent;
+  ev.choices[idx].fn(G);
+  document.getElementById('eventModalBg').classList.remove('open');
+  renderAll();
+  checkWinCondition();
+}
+
+function checkWinCondition(timeUp=false) {
+  const lv=LEVELS[currentLevel];
+  const won=G.gold>=lv.targetGold&&G.rep>=lv.targetRep&&G.tradesDone>=lv.targetTrades;
+  if(won||(timeUp&&won)) {
+    document.getElementById('win-gold').textContent=G.gold;
+    document.getElementById('win-trades').textContent=G.tradesDone;
+    document.getElementById('win-rep').textContent=G.rep;
+    if(currentLevel+1<LEVELS.length) LEVELS[currentLevel+1].unlocked=true;
+    if(!unlockedLevels.includes(currentLevel+1)) unlockedLevels.push(currentLevel+1);
+    setTimeout(()=>showScreen('winScreen'),500);
+  } else if(timeUp) {
+    document.getElementById('loseReason').textContent=`You fell short of the objectives after ${G.maxRounds} rounds.`;
+    setTimeout(()=>showScreen('loseScreen'),500);
+  }
+}
+
+function checkLoseCondition() {
+  if(G.gold<=0&&G.food<=0) {
+    document.getElementById('loseReason').textContent='Your caravans starved and your treasury ran dry.';
+    setTimeout(()=>showScreen('loseScreen'),500);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='levelScreen') buildLevelGrid();
+  if(id==='gameScreen') { setTimeout(()=>{ setupCanvas(); drawMap(); },100); }
+}
+
+function showLevelSelect() { showScreen('levelScreen'); }
+function showTutorial() { document.getElementById('tutorialBg').classList.add('open'); }
+function closeTutorial() { document.getElementById('tutorialBg').classList.remove('open'); }
+
+function buildLevelGrid() {
+  const grid=document.getElementById('levelsGrid');
+  grid.innerHTML='';
+  LEVELS.forEach((lv,i)=>{
+    const locked=!lv.unlocked&&!unlockedLevels.includes(i);
+    const div=document.createElement('div');
+    div.className=`level-card ${locked?'locked':''}`;
+    div.innerHTML=`
+      <div class="level-badge">${locked?'🔒':lv.badge}</div>
+      <div class="level-num">LEVEL ${lv.id} · ${lv.region}</div>
+      <div class="level-name">${lv.name}</div>
+      <div class="level-desc">${lv.desc}</div>
+      <div class="level-stats">
+        <span class="lstat">🪙 ${lv.targetGold}g</span>
+        <span class="lstat">⭐ ${lv.targetRep} rep</span>
+        <span class="lstat">🏺 ${lv.targetTrades} trades</span>
+        <span class="lstat">⏳ ${lv.rounds} rounds</span>
+      </div>
+      <div class="difficulty-dots">
+        ${Array.from({length:5},(_,j)=>`<div class="dot ${j<lv.difficulty?'filled':''}"></div>`).join('')}
+      </div>
+    `;
+    if(!locked) div.onclick=()=>{ showScreen('gameScreen'); setTimeout(()=>initGame(i),200); };
+    grid.appendChild(div);
+  });
+}
+
+function nextLevel() {
+  if(currentLevel+1<LEVELS.length){showScreen('levelScreen');}
+  else{showScreen('levelScreen');}
+}
+function restartLevel() { showScreen('gameScreen'); setTimeout(()=>initGame(currentLevel),200); }
+
+// ═══════════════════════════════════════════════════════
+//  MODAL UTILS
+// ═══════════════════════════════════════════════════════
+
+function openModal() { document.getElementById('modalBg').classList.add('open'); }
+function closeModal(e) {
+  if(!e||e.target===document.getElementById('modalBg'))
+    document.getElementById('modalBg').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════════════════
+//  MISC
+// ═══════════════════════════════════════════════════════
+
+function addLog(msg, type='neutral') {
+  const log=document.getElementById('eventLog');
+  if(!log) return;
+  const icons={good:'✅',bad:'⚠️',info:'📜',neutral:'🐪'};
+  const div=document.createElement('div');
+  div.className=`log-entry ${type}`;
+  div.innerHTML=`<span class="log-icon">${icons[type]||'•'}</span><span class="log-text">${msg}</span>`;
+  log.appendChild(div);
+  log.scrollTop=log.scrollHeight;
+  if(log.children.length>40) log.removeChild(log.children[0]);
+}
+
+let notifTimer;
+function showNotif(msg) {
+  const n=document.getElementById('notif');
+  n.textContent=msg; n.classList.add('show');
+  clearTimeout(notifTimer);
+  notifTimer=setTimeout(()=>n.classList.remove('show'),2500);
+}
+
+function bumpRes(id) {
+  const el=document.getElementById('res-'+id);
+  if(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}
+}
+
+function setupCanvas() {
+  canvas=document.getElementById('mapCanvas');
+  if(!canvas) return;
+  const resize=()=>{
+    const rect=canvas.parentElement.getBoundingClientRect();
+    canvas.width=rect.width; canvas.height=rect.height;
+    drawMap();
+  };
+  ctx=canvas.getContext('2d');
+  resize();
+  window.addEventListener('resize',resize);
+  setupMapInteraction();
+}
+
+// Stars on title
+function createStars() {
+  const bg=document.getElementById('starsBg');
+  if(!bg) return;
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div');
+    s.className='star-dot';
+    const size=1+Math.random()*2.5;
+    s.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*70}%;animation-duration:${2+Math.random()*3}s;animation-delay:${-Math.random()*4}s;`;
+    bg.appendChild(s);
+  }
+}
+
+// INIT
+createStars();
+// Allow first level
+LEVELS[0].unlocked=true;
+</script>
+</body>
+</html>
